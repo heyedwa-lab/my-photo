@@ -1,390 +1,68 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <title>Cozy Moments</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg: #FFFFFF;
-      --text-main: #3A3A3A;
-      --text-light: #737373;
-      --btn-bg: #F4F1ED;
-      --btn-hover: #ECE9E5;
-    }
-
-    body {
-      font-family: "Helvetica Neue", "PingFang SC", serif;
-      background: var(--bg);
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-    }
-
-    /* 顶部导航 */
-    .nav {
-      position: absolute;
-      top: 36px;
-      width: 90%;
-      max-width: 900px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      opacity: 0.5;
-    }
-
-    .nav a {
-      text-decoration: none;
-      color: #3A3A3A;
-      margin: 0 14px;
-      transition: opacity 0.2s;
-    }
-    .nav a:hover { opacity: 0.9; }
-
-    .logo {
-      opacity: 0.85;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 4px;
-    }
-
-    .logo-main {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      letter-spacing: 0.6px;
-      font-weight: 500;
-      font-size: 15px;
-    }
-
-    .logo-main span {
-      font-size: 16px;
-      line-height: 1;
-    }
-
-    .logo-sub {
-      font-size: 11px;
-      letter-spacing: 1.2px;
-      opacity: 0.8;
-    }
-
-    /* 第一屏：主视觉 */
-    .content {
-      max-width: 880px;
-      width: 90%;
-      padding-top: 160px;
-      text-align: center;
-      padding-bottom: 80px;
-    }
-
-    h1 {
-      font-weight: 300;
-      font-size: 42px;
-      letter-spacing: -1px;
-      margin-bottom: 28px;
-    }
-
-    .sub {
-      font-size: 16px;
-      color: var(--text-light);
-      line-height: 1.8;
-      margin-bottom: 64px;
-      font-weight: 300;
-    }
-
-    .btn {
-      padding: 11px 34px;
-      font-size: 14px;
-      background: var(--btn-bg);
-      border: none;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: 0.25s ease;
-    }
-
-    .btn:hover {
-      background: var(--btn-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-    }
-
-    .pic {
-      width: 100%;
-      height: 460px;
-      object-fit: cover;
-      margin-top: 50px;
-      border-radius: 16px;
-      filter: brightness(0.93);
-    }
-
-    .caption {
-      font-size: 13px;
-      color: #A8A8A8;
-      margin-top: 16px;
-      letter-spacing: 0.6px;
-    }
-
-    /* 通用 section */
-    .section {
-      max-width: 880px;
-      width: 90%;
-      padding: 40px 0 40px;
-      border-top: 1px solid #F1F1F1;
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 400;
-      margin-bottom: 6px;
-      letter-spacing: 0.4px;
-    }
-
-    .section-sub {
-      font-size: 13px;
-      color: var(--text-light);
-      margin-bottom: 28px;
-      line-height: 1.7;
-    }
-
-    /* 第二屏：今日值班相册 */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      align-items: flex-start;
-    }
-
-    @media (max-width: 900px) {
-      .gallery { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    }
-
-    @media (max-width: 640px) {
-      .gallery { grid-template-columns: minmax(0,1fr); }
-      .content { padding-top: 140px; }
-      .pic { height: 360px; }
-    }
-
-    .gallery-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .gallery-label {
-      font-size: 12px;
-      color: #9A9A9A;
-      letter-spacing: 0.4px;
-    }
-
-    .gallery-img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 14px;
-      display: block;
-      filter: brightness(0.97);
-      transition: transform 0.3s ease, filter 0.3s ease;
-    }
-
-    .gallery-img:hover {
-      transform: scale(1.01);
-      filter: brightness(1);
-    }
-
-    .gallery-meta {
-      font-size: 11px;
-      color: #B0B0B0;
-      letter-spacing: 0.4px;
-    }
-
-    /* 第三屏：大地图排版 */
-    .section-map {
-      padding-bottom: 60px;
-    }
-
-    .map-large {
-      width: 100%;
-      height: 380px;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #F5F5F5;
-      margin-bottom: 18px;
-    }
-
-    .map-large iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .map-info {
-      font-size: 12px;
-      color: #777;
-      line-height: 1.7;
-    }
-
-    .map-info p {
-      margin-bottom: 4px;
-    }
-
-    .map-info strong {
-      font-weight: 500;
-    }
-
-    @media (max-width: 640px) {
-      .map-large {
-        height: 320px;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="钓鱼之神摄影集——记录猫、黑白光影与城市角落里的真实瞬间。">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>钓鱼之神 · 摄影集</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="page-home">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
-  <!-- 顶部导航 -->
-  <div class="nav">
-    <div class="logo">
-      <div class="logo-main">
-        <span>🐱🐶</span> COZY
-      </div>
-      <div class="logo-sub">COZY · 和猫共享午后</div>
-    </div>
-    <div>
-      <a href="#">诗</a>
-      <a href="#">咖啡</a>
-      <a href="#">预约</a>
-    </div>
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="返回首页">
+      <span class="brand-cn">钓鱼之神</span>
+      <span class="brand-en">PHOTOGRAPHY</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="works.html">作品</a>
+      <a href="about.html">关于</a>
+      <a href="about.html#contact">联系</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="移动端导航">
+      <a href="works.html"><span>01</span>作品</a>
+      <a href="about.html"><span>02</span>关于</a>
+      <a href="about.html#contact"><span>03</span>联系</a>
+    </nav>
+    <p>MOMENTS, KEPT FOREVER.</p>
   </div>
 
-  <!-- 第一屏：主视觉 -->
-  <div class="content">
-    <h1>下午三点，<br>阳光安静地落在桌上。</h1>
-    <p class="sub">
-      如果你刚好路过，<br>
-      我们刚好有空位。
-    </p>
-
-    <button class="btn">我想今天坐坐</button>
-
-    <img
-      src="https://images.unsplash.com/photo-1523475472560-d2df97ec485c?w=1200&q=80"
-      class="pic"
-      alt="日系木质咖啡馆一角"
-    />
-
-    <div class="caption">Cozy Pets Café · 咖啡与小动物，都是时间慢下来的证据</div>
-  </div>
-
-  <!-- 第二屏：今日值班 -->
-  <section class="section">
-    <h2 class="section-title">今日值班。</h2>
-    <p class="section-sub">
-      今天在店里的，是它们和这一张桌子。
-    </p>
-
-    <div class="gallery">
-      <!-- 今日小猫 -->
-      <div class="gallery-item">
-        <div class="gallery-label">今日小猫</div>
-        <img src="images/xiaomao.jpg" alt="今日小猫" class="gallery-img" />
-        <div class="gallery-meta">拿铁 · 14:00 – 18:00</div>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">独立摄影 · 猫与日常</p>
+        <h1 class="reveal">把瞬间，<br>留成永恒。</h1>
+        <p class="hero-en reveal">MOMENTS,<br>KEPT FOREVER.</p>
+        <p class="hero-description reveal">走近猫、街角与海边，用镜头收集那些不被重复的光。</p>
+        <a class="text-link reveal" href="works.html">查看作品 <span>↗</span></a>
       </div>
 
-      <!-- 今日小狗 -->
-      <div class="gallery-item">
-        <div class="gallery-label">今日小狗</div>
-        <img src="images/xiaogou.png" alt="今日小狗" class="gallery-img" />
-        <div class="gallery-meta">团子 · 13:30 – 19:00</div>
-      </div>
+      <figure class="hero-visual reveal">
+        <div class="hero-image-wrap">
+          <img src="assets/photos/photo-07.jpg" alt="黑白猫眼特写" style="object-position: 32% center" fetchpriority="high">
+          <div class="hero-image-shade"></div>
+          <figcaption>
+            <span>凝视</span>
+            <span>2026 / 01</span>
+          </figcaption>
+        </div>
+        <span class="hero-index">10 WORKS</span>
+      </figure>
+    </section>
 
-      <!-- 今日的一张桌子 -->
-      <div class="gallery-item">
-        <div class="gallery-label">今日的一张桌子</div>
-        <img src="images/jiaoluo.png" alt="今日店内角落" class="gallery-img" />
-        <div class="gallery-meta">窗边木桌 · 12:00 – 打烊前</div>
-      </div>
-    </div>
-  </section>
+  </main>
 
-  <!-- 第三屏：大地图 -->
-  <section class="section section-map">
-    <h2 class="section-title">来这里找我们。</h2>
-    <p class="section-sub">
-      有时候，阳光会比你先一步到达座位。
-    </p>
-
-    <!-- 大地图块 -->
-    <div class="map-large">
-      <!-- 这里换成你自己的地图 iframe（高德 / 百度 / Google 都可以） -->
-      <!-- 示例 iframe，请替换 src -->
-      <iframe
-        src="https://map.baidu.com/poi/%E9%87%91%E5%88%A9%E5%A4%A7%E5%8E%A6/@12959049.98,4842818.470687494,12.41z?uid=fbcc61ca12f215d8c33644c0&ugc_type=3&ugc_ver=1&device_ratio=1&compat=1&sn_xy=12918400,2965708&en_uid=fbcc61ca12f215d8c33644c0&pcevaname=pc4.1&querytype=detailConInfo&da_src=shareurl"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
-    </div>
-
-    <!-- 地址 / 营业时间 / 电话 -->
-    <div class="map-info">
-      <p><strong>Cozy Pets Café · 和猫共享午后</strong></p>
-      <p>📍 北京市 朝阳区 某某路 123 栋 · 2F</p>
-      <p>⏰ 每天 12:30 – 20:00（周二公休）</p>
-      <p>☎ 138-0000-0000</p>
-    </div>
-  </section>
-
-  <!-- 背景音乐（隐藏播放器，多首循环） -->
-  <audio id="bgm"></audio>
-
-  <!-- 多首循环播放脚本 -->
-  <script>
-    // 播放列表：改成你真实的文件名
-    const playlist = [
-      "music/likainanjing.mp3",
-      "music/maomiriji.mp3",
-      "music/zhangzhou.mp3"
-    ];
-
-    let currentIndex = 0;
-    const audio = document.getElementById("bgm");
-
-    function playCurrent() {
-      audio.src = playlist[currentIndex];
-      audio.play().catch(() => {
-        // 自动播放被拦截时先忽略错误
-      });
-    }
-
-    // 一首播完自动下一首
-    audio.addEventListener("ended", () => {
-      currentIndex = (currentIndex + 1) % playlist.length;
-      playCurrent();
-    });
-
-    // 页面加载时尝试播放第一首
-    window.addEventListener("load", () => {
-      playCurrent();
-    });
-
-    // 如果被浏览器拦截，第一次点击页面后开始播
-    function handleFirstInteraction() {
-      if (audio.paused) {
-        playCurrent();
-      }
-      document.removeEventListener("click", handleFirstInteraction);
-      document.removeEventListener("touchstart", handleFirstInteraction);
-    }
-
-    document.addEventListener("click", handleFirstInteraction);
-    document.addEventListener("touchstart", handleFirstInteraction);
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
 
